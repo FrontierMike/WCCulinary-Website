@@ -240,7 +240,7 @@ export const services: Service[] = [
     },
     seo: {
       title: 'Intimate wedding catering — White Rock, Surrey & Langley',
-      description: 'Intimate wedding catering for up to 75 guests, cooked on the day by Red Seal chef Janet Wait. White Rock, South Surrey, Surrey, Langley and Vancouver.',
+      description: 'Intimate wedding catering for small weddings up to 75 guests, cooked on the day by Red Seal chef Janet Wait. White Rock, South Surrey, Surrey, Langley and Vancouver.',
     },
     sections: [
       {

@@ -235,11 +235,11 @@ export const services: Service[] = [
     faqVariant: 'weddings',
     hero: {
       kicker: 'Wedding catering · White Rock, Surrey & Langley',
-      heading: 'Small weddings, cooked by the chef you hired.',
-      lead: 'Intimate weddings — up to about seventy-five guests. One menu consultation, and I am the person on the line on the day. Not a name on your contract.',
+      heading: 'Intimate weddings, cooked by the chef you hired.',
+      lead: 'Up to about seventy-five guests. One menu consultation, and I am the person on the line on the day. Not a name on your contract.',
     },
     seo: {
-      title: 'Small wedding catering — White Rock, Surrey & Langley',
+      title: 'Intimate wedding catering — White Rock, Surrey & Langley',
       description: 'Intimate wedding catering for up to 75 guests, cooked on the day by Red Seal chef Janet Wait. White Rock, South Surrey, Surrey, Langley and Vancouver.',
     },
     sections: [
@@ -344,7 +344,7 @@ export const services: Service[] = [
       {
         type: 'quote',
         text: 'Everyone was raving about their meal last night! The meal was wonderful.',
-        attribution: 'Small wedding at a local winery',
+        attribution: 'Intimate wedding at a local winery',
       },
       {
         type: 'narrative',

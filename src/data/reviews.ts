@@ -17,7 +17,7 @@
 /** Catering and private dining — the current business. */
 export const catering: [string, string][] = [
   [`Everyone was raving about their meal last night! The meal was wonderful. The salmon was done to perfection, the tomato and bocconcini and the pasta and roasted vegetables were amazing!!`,
-   `Small wedding at a local winery`],
+   `Intimate wedding at a local winery`],
   [`I want to thank you so much for your spectacular catering!! Everyone was certainly raving! Wish I indulged more ;)`,
    `Rooftop wedding, appetizer dinner · Danielle`],
   [`Thank you again for the amazing food! Everyone was raving about it! We had the leftovers for dinner yesterday. You and your server, Persayis went above and beyond! Everyone loved her too! Thank Gord as well for the music. It really made the evening special!`,

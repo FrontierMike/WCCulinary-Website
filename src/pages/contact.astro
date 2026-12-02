@@ -80,7 +80,7 @@ const budgets = [
             <input name="event-date" type="date" aria-describedby="date-hint" />
           </label>
           <p class="hint" id="date-hint" aria-live="polite">
-            I am usually booked two months ahead. Dates from
+            I am usually booked about a month ahead. Dates from
             <span data-booking-from>{bookingFrom()}</span> onward have the best chance.
           </p>
         </div>
@@ -191,7 +191,7 @@ const budgets = [
   // they send it, and asked for a second date, which saves a round of email.
   const dateInput = form.elements.namedItem('event-date') as HTMLInputElement;
   const dateHint = document.getElementById('date-hint') as HTMLParagraphElement;
-  const usualHint = `I am usually booked two months ahead. Dates from ${bookingFrom()} onward have the best chance.`;
+  const usualHint = `I am usually booked about a month ahead. Dates from ${bookingFrom()} onward have the best chance.`;
   dateInput.addEventListener('change', () => {
     // Parsed as local midnight; `new Date('2027-01-10')` alone would be UTC
     // and land on the 9th in BC.
@@ -199,7 +199,7 @@ const budgets = [
     const soon = !!picked && picked < firstOpenDate();
     dateHint.classList.toggle('soon', soon);
     dateHint.textContent = soon
-      ? `That date is inside the two months I am usually booked. Send it anyway — dates do open up — and if you can, add a second date from ${bookingFrom()} onward in your message.`
+      ? `That date is sooner than I usually have open. Send it anyway — dates do open up — and if you can, add a second date from ${bookingFrom()} onward in your message.`
       : usualHint;
   });
 

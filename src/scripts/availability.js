@@ -5,7 +5,7 @@
 // reads it from here, so when the calendar loosens or tightens this is the only
 // line to change. (The prose in FAQ.astro and services.ts says "about two
 // months" in words; change those with it.)
-export const BOOKED_MONTHS = 2;
+export const BOOKED_MONTHS = 1;
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];

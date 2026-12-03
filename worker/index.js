@@ -72,7 +72,13 @@ export default {
     const path = raw.replace(/\/+$/, "") || "/";
     const moved = REDIRECTS.get(path);
     if (moved) {
-      return Response.redirect(new URL(moved, url).toString(), 301);
+      // Carry the query string across, as the www bounce does. An ad or a
+      // tagged post pointing at an old URL holds its gclid or utm_* tags
+      // there; drop them and the visit, and any enquiry it leads to, is filed
+      // under Organic or Direct instead of the ad that paid for it.
+      const to = new URL(moved, url);
+      if (!to.search) to.search = url.search;
+      return Response.redirect(to.toString(), 301);
     }
 
     // Everything else: serve the static site (and its own 404 handling).

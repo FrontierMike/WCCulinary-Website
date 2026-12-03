@@ -89,6 +89,22 @@ test('301s the old WordPress URLs into the new site', async () => {
   }
 });
 
+test('keeps the query string when it 301s a retired path', async () => {
+  // A Google Ads click arrives with ?gclid=…; lose it on the hop and the
+  // enquiry is credited to Organic Search instead of the ad.
+  for (const [from, to] of [
+    ['/services?gclid=abc123', 'https://wcculinary.com/?gclid=abc123'],
+    ['/news?utm_source=facebook&utm_medium=social',
+     'https://wcculinary.com/?utm_source=facebook&utm_medium=social'],
+    // The fragment stays after the query, where a browser expects it.
+    ['/menus/?gclid=abc123', 'https://wcculinary.com/private-dining?gclid=abc123#menus'],
+  ]) {
+    const res = await get(from);
+    assert.equal(res.status, 301, `${from} should redirect`);
+    assert.equal(res.headers.get('location'), to);
+  }
+});
+
 test('301s www to the apex, keeping the path and query', async () => {
   for (const [from, to] of [
     ['https://www.wcculinary.com/', 'https://wcculinary.com/'],

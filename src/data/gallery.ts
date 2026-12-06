@@ -74,6 +74,11 @@ const NAMED: Record<string, string> = {
   'nov-2026-achiote-chicken-poblano-close': 'Achiote chicken on a rice-stuffed poblano, close up',
   'nov-2026-achiote-chicken-poblano': 'Achiote chicken on rice-stuffed poblanos, lined up and ready to serve',
   'nov-2026-surf-clam-stir-fry': 'Arctic surf clam stir fry with peppers, snow peas and mushrooms',
+  'dec-2026-beef-wellington-close': 'An individual beef Wellington cut in half, pink in the middle',
+  'dec-2026-grilled-lamb-chops': 'Lamb chops searing on the grill',
+  'dec-2026-beef-wellington': 'Individual beef Wellingtons, halved and lined up in a serving pan',
+  'dec-2026-roasted-squash-green-beans': 'Roasted squash, and green beans with toasted almonds, in one serving pan',
+  'dec-2026-herbed-baby-potatoes': 'Baby potatoes tossed in herbs, in a serving pan',
   'ignite-a-dream-2026-screen-final-new-2048x1152':
     'Poster for Ignite a Dream 2026, the Surrey Fire Fighters charity evening',
 };
@@ -86,6 +91,11 @@ const TITLES: Record<string, string> = {
   'nov-2026-achiote-chicken-poblano-close': 'Achiote chicken on rice-stuffed poblanos',
   'nov-2026-achiote-chicken-poblano': 'Achiote chicken on rice-stuffed poblanos',
   'nov-2026-surf-clam-stir-fry': 'Arctic surf clam stir fry',
+  'dec-2026-beef-wellington-close': 'Beef Wellington',
+  'dec-2026-grilled-lamb-chops': 'Grilled lamb chops',
+  'dec-2026-beef-wellington': 'Beef Wellington',
+  'dec-2026-roasted-squash-green-beans': 'Roasted squash and green beans with almonds',
+  'dec-2026-herbed-baby-potatoes': 'Herbed baby potatoes',
   ...Object.fromEntries(
     [
       'ignite-a-dream-2026-screen-final-new-2048x1152',
@@ -94,8 +104,13 @@ const TITLES: Record<string, string> = {
   ),
 };
 
-/** Newest work, hoisted above the shuffle in this order. */
+/** Newest work, hoisted above the shuffle in this order — newest batch first. */
 const PINNED = [
+  'dec-2026-beef-wellington-close',
+  'dec-2026-grilled-lamb-chops',
+  'dec-2026-beef-wellington',
+  'dec-2026-roasted-squash-green-beans',
+  'dec-2026-herbed-baby-potatoes',
   'nov-2026-carrot-ginger-soup',
   'nov-2026-short-rib-garlic-mash',
   'nov-2026-sicilian-yellowfin-tuna',
@@ -164,13 +179,13 @@ const rank = (name: string) => {
 };
 photos.sort((a, b) => rank(a.name) - rank(b.name));
 
-/** How many of the homepage strip come from the latest batch. Three of ten
+/** How many of the homepage strip come from PINNED, the newest work. Three of ten
  *  keeps “Recent plates” honest without the strip turning into one event. */
 const NEW_PER_STRIP = 3;
 
 /** A mostly-random set for the homepage strip, weighted to the newest work:
- *  NEW_PER_STRIP of them are drawn from PINNED, the latest batch, so a recent
- *  plate is always in shot. `exclude` drops photos used elsewhere on the page.
+ *  NEW_PER_STRIP of them are drawn from PINNED, so a recent plate is always in
+ *  shot. `exclude` drops photos used elsewhere on the page.
  *
  *  The randomness runs at BUILD time — a static site bakes one set into the
  *  HTML — so the strip changes with every deploy, not with every visit.

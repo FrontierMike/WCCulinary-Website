@@ -1,27 +1,26 @@
 @import "tailwindcss";
 
-/* Design tokens — Nocturne, per design_handoff_wcculinary_site_v2/README.md.
-   Never pure black or pure white. Do not introduce a second accent.
+/* Design tokens. Never pure black or pure white. Do not introduce a second accent.
 
-   The ground is neutral grey, not Nocturne's blue-purple. The prototypes reach
-   it with a second :root block overriding the design system; here the grey IS
-   the token. The accent stays Nocturne's purple, which reads distinctly purple
-   against grey rather than blending — the client has seen that and accepted it.
-   If it is ever revisited, change the accent, not the ground. */
+   Palette (December 2026): a deep warm umber ground, cream text and a brass
+   accent, replacing the neutral grey and Nocturne's purple. The steps keep the
+   old palette's lightness ladder, so every pairing keeps its contrast. The
+   Christmas strip keeps the old purple on purpose; its colours live in
+   ChristmasStrip.astro. */
 :root {
-  --color-bg: #1a1a1a;
-  --color-surface: #262626;
-  --color-text: #e9e9ed;
-  --color-accent: #9184d9;
-  --color-accent-300: #d2cefd;
-  --color-accent-700: #5d5294;
-  --color-neutral-200: #e4e7f5;
-  --color-neutral-300: #cfd3e5;
-  --color-neutral-400: #b2b6ca;
-  --color-neutral-500: #9397ab;
-  --color-neutral-600: #75798c;
-  --color-neutral-700: #595d6c;
-  --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
+  --color-bg: oklch(17% 0.012 60);
+  --color-surface: oklch(22% 0.013 62);
+  --color-text: oklch(92% 0.016 80);
+  --color-accent: oklch(72% 0.09 78);
+  --color-accent-300: oklch(86% 0.065 84);
+  --color-accent-700: oklch(50% 0.07 72);
+  --color-neutral-200: oklch(91% 0.016 80);
+  --color-neutral-300: oklch(85% 0.015 77);
+  --color-neutral-400: oklch(76.5% 0.014 74);
+  --color-neutral-500: oklch(67% 0.014 70);
+  --color-neutral-600: oklch(57% 0.013 66);
+  --color-neutral-700: oklch(47% 0.012 64);
+  --color-divider: color-mix(in srgb, var(--color-text) 16%, transparent);
 
   --radius-sm: 4px;
   --radius-md: 8px;

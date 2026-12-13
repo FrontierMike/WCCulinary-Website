@@ -2,18 +2,19 @@
 
 /* Design tokens. Never pure black or pure white. Do not introduce a second accent.
 
-   Palette (December 2026): a deep warm umber ground, cream text and a brass
-   accent, replacing the neutral grey and Nocturne's purple. The steps keep the
-   old palette's lightness ladder, so every pairing keeps its contrast. The
-   Christmas strip keeps the old purple on purpose; its colours live in
-   ChristmasStrip.astro. */
+   Palette (December 2026): a deep warm umber ground, cream text and a deep
+   purple accent, which replaced a brass accent. accent-300 is the readable step
+   for text on the ground (11:1); accent is for borders, dots and the focus ring
+   (4.7:1 on the ground); accent-700 is the deep purple, for hairlines, marks
+   and the Christmas strip fill under cream text (6.3:1), never for text on
+   the ground (2.4:1). */
 :root {
   --color-bg: oklch(17% 0.012 60);
   --color-surface: oklch(22% 0.013 62);
   --color-text: oklch(92% 0.016 80);
-  --color-accent: oklch(72% 0.09 78);
-  --color-accent-300: oklch(86% 0.065 84);
-  --color-accent-700: oklch(50% 0.07 72);
+  --color-accent: oklch(61% 0.18 302);
+  --color-accent-300: oklch(83% 0.085 305);
+  --color-accent-700: oklch(45% 0.155 302);
   --color-neutral-200: oklch(91% 0.016 80);
   --color-neutral-300: oklch(85% 0.015 77);
   --color-neutral-400: oklch(76.5% 0.014 74);

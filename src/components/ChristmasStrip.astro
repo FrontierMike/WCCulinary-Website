@@ -4,29 +4,41 @@
 // catering all year, and one seasonal offer should read as an announcement
 // rather than as what the company now does.
 //
+// While orders are open it sells. Once SOLD_OUT is set it says so and gives
+// the pickup time instead, until pickup day is over — see christmas.ts.
+//
 // It comes down twice over. The build-time check below drops it out of the
 // HTML at the next deploy; the inline script removes it on the visitor's own
 // clock, so a site nobody rebuilds over the holidays is not still advertising
 // a closed order list in January.
 import { href } from '../lib/href';
-import { ORDER_BY, ORDER_BY_LABEL, takingOrders } from '../data/christmas';
+import { ORDER_BY_LABEL, PICKUP, SOLD_OUT, STRIP_UNTIL, stripUp } from '../data/christmas';
 
 const path = href('christmas-turkey-dinners');
 // Not on the page it points at.
-const show = takingOrders() && Astro.url.pathname !== path;
+const show = stripUp() && Astro.url.pathname !== path;
 ---
 {show && (
   <>
     <aside id="xmas-strip">
       <a href={path}>
         <span class="text">
-          <strong>Gluten-free roast turkey dinners for Christmas.</strong>
-          <span class="when">Ready to pick up — order by {ORDER_BY_LABEL}.</span>
+          {SOLD_OUT ? (
+            <>
+              <strong>Christmas turkey dinners are sold out.</strong>
+              <span class="when">Pickup is {PICKUP}.</span>
+            </>
+          ) : (
+            <>
+              <strong>Gluten-free roast turkey dinners for Christmas.</strong>
+              <span class="when">Ready to pick up — order by {ORDER_BY_LABEL}.</span>
+            </>
+          )}
         </span>
-        <span class="go">See the menu<span aria-hidden="true"> →</span></span>
+        <span class="go">{SOLD_OUT ? 'Pickup details' : 'See the menu'}<span aria-hidden="true"> →</span></span>
       </a>
     </aside>
-    <script is:inline set:html={`if(new Date().toLocaleDateString('en-CA')>'${ORDER_BY}')document.getElementById('xmas-strip').remove()`}></script>
+    <script is:inline set:html={`if(new Date().toLocaleDateString('en-CA')>'${STRIP_UNTIL}')document.getElementById('xmas-strip').remove()`}></script>
   </>
 )}
 

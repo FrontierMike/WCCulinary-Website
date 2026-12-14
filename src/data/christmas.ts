@@ -15,6 +15,10 @@
 //                       in March — but nothing on the site leads to it and
 //                       search drops it.
 //
+// SOLD_OUT closes orders early, before ORDER_BY. Stage two then starts at
+// once, except that the strip stays up until the end of PICKUP_DAY, saying
+// sold out and giving the pickup time instead of selling.
+//
 // Stages two and three are applied by a BUILD. The strip removes itself in
 // the browser (see ChristmasStrip.astro) because it is the one piece that
 // cannot wait; everything else here is baked into static HTML and changes
@@ -27,6 +31,11 @@ export const ORDER_BY = '2026-12-15';
 export const ORDER_BY_LABEL = 'Tuesday 15 December';
 export const PICKUP = 'Thursday 24 December, 12pm to 4pm';
 export const PICKUP_WHERE = 'White Rock. The address goes out with your confirmation.';
+/** The date of PICKUP, as a date the strip can count against. */
+export const PICKUP_DAY = '2026-12-24';
+/** Every dinner is spoken for. Set true when the last one goes, and back to
+ *  false when the dates above are changed for next year. */
+export const SOLD_OUT = true;
 /** The last day the offer exists on the site at all. The day after the last
  *  pickup: until then someone who ordered may still be checking the time. */
 export const SEASON_ENDS = '2026-12-25';
@@ -58,7 +67,13 @@ const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/
  *  contact form, and again in the browser by the strip's inline script — a
  *  page built in November is still being served in January unless something
  *  takes it down on the visitor's own clock. */
-export const takingOrders = () => today() <= ORDER_BY;
+export const takingOrders = () => !SOLD_OUT && today() <= ORDER_BY;
+
+/** The last day the strip shows. Selling, it comes down with the deadline.
+ *  Sold out, it stays to the end of pickup day, because it is then telling
+ *  the people who ordered when to come. */
+export const STRIP_UNTIL = SOLD_OUT ? PICKUP_DAY : ORDER_BY;
+export const stripUp = () => today() <= STRIP_UNTIL;
 
 /** Is the offer still part of the site? False from the day after the last
  *  pickup, which takes the page out of search and out of the sitemap and

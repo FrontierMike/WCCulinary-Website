@@ -4,8 +4,9 @@
 // the permanent shape of the business. It is reached from the strip above the
 // header and from the social posts.
 //
-// The page stays up all year. After the deadline it says so itself rather than
-// 404ing, so anything shared on Facebook still lands somewhere, and next
+// The page stays up all year. After the deadline, or once SOLD_OUT is set, it
+// says so itself and keeps the pickup time up for the people who ordered,
+// rather than 404ing, so anything shared on Facebook still lands somewhere, and next
 // December is a date change in christmas.ts rather than a new page.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
@@ -13,10 +14,12 @@ import ServiceSections from '../components/ServiceSections.astro';
 import CTA from '../components/CTA.astro';
 import type { Section } from '../data/services';
 import { EMAIL } from '../lib/seo';
-import { ORDER_BY_LABEL, PICKUP, PICKUP_WHERE, PRICE, YEAR, inSeason, takingOrders } from '../data/christmas';
+import { ORDER_BY_LABEL, PICKUP, PICKUP_WHERE, PRICE, SOLD_OUT, YEAR, inSeason, takingOrders } from '../data/christmas';
 
 const taking = takingOrders();
 const live = inSeason();
+// How orders ended, once they have: everything taken, or the deadline passed.
+const closed = SOLD_OUT ? `Sold out for Christmas ${YEAR}` : `Orders for Christmas ${YEAR} have closed`;
 const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(`Christmas turkey dinner order`)}`;
 
 const sections: Section[] = [
@@ -89,7 +92,7 @@ const sections: Section[] = [
   title={`Gluten-free Christmas turkey dinners, ready to pick up — White Rock`}
   description={taking
     ? `Takeout roast turkey dinners for Christmas, entirely gluten-free — turkey, stuffing, gravy, cranberry sauce, salad and sticky toffee pudding. ${PRICE} a dinner, GST included. White Rock and South Surrey.`
-    : `Takeout roast turkey dinners for Christmas, entirely gluten-free — turkey, stuffing, gravy, cranberry sauce, salad and sticky toffee pudding. Orders for ${YEAR} have closed. White Rock and South Surrey.`}
+    : `Takeout roast turkey dinners for Christmas, entirely gluten-free — turkey, stuffing, gravy, cranberry sauce, salad and sticky toffee pudding. ${closed}. White Rock and South Surrey.`}
   breadcrumbs={[['Christmas turkey dinners', '/christmas-turkey-dinners']]}
   ogImage="christmas-turkey"
   ogImageAlt="A roast turkey dinner plated with mashed potatoes, stuffing, carrots, green beans and gravy"
@@ -99,7 +102,7 @@ const sections: Section[] = [
   <PageHero
     kicker={`Christmas takeout · White Rock & South Surrey`}
     heading="A whole Christmas dinner, and all of it gluten-free."
-    lead={taking ? undefined : `Orders for Christmas ${YEAR} have closed.`}
+    lead={taking ? undefined : live ? `${closed}. If you have ordered, pickup is ${PICKUP}.` : `${closed}.`}
     photo="christmas-turkey"
     alt="A roast turkey dinner plated with mashed potatoes, stuffing, carrots, green beans and gravy"
     objectPosition="center 58%"
@@ -122,10 +125,11 @@ const sections: Section[] = [
         </>
       ) : (
         <>
-          <h2>Orders for Christmas {YEAR} have closed.</h2>
-          <p class="body-copy">Thank you to everyone who ordered. Email if you would like to hear first when next year's dinners open.</p>
+          <h2>{closed}.</h2>
+          <p class="body-copy">Thank you to everyone who ordered.{live && ' If something has changed with your order, call rather than email so it reaches me in time.'} Email if you would like to hear first when next year's dinners open.</p>
           <div class="buttons">
-            <a class="btn btn-primary" href={mailto}>Email {EMAIL}</a>
+            {live && <a class="btn btn-primary" href="tel:+16046266527">Call 604 626 6527</a>}
+            <a class:list={['btn', live ? 'btn-secondary' : 'btn-primary']} href={mailto}>Email {EMAIL}</a>
           </div>
         </>
       )}
